@@ -22,6 +22,46 @@ function count_squares(arr: string[][]) {
   return squares;
 }
 
+type vec = {
+  x: number;
+  y: number;
+};
+function count_rotated_squares(arr: string[][]) {
+  const trees: Array<vec> = [];
+  const width = arr[0].length;
+  let squares = 0;
+  for (let y = 0; y < width; y++) {
+    for (let x = 0; x < width; x++) {
+      if (arr[y][x] !== "#") continue;
+      trees.push({ x, y });
+    }
+  }
+
+  for (const current_tree of trees) {
+    for (const next_tree of trees) {
+      if (current_tree === next_tree) continue;
+      const vector = {
+        x: next_tree.x - current_tree.x,
+        y: next_tree.y - current_tree.y,
+      };
+      const rot_vector = {
+        x: vector.y,
+        y: -vector.x,
+      };
+
+      if (
+        arr[current_tree.y + rot_vector.y]?.[current_tree.x + rot_vector.x] ===
+          "#" &&
+        arr[next_tree.y + rot_vector.y]?.[next_tree.x + rot_vector.x] === "#"
+      ) {
+        squares++;
+      }
+    }
+  }
+
+  return squares / 4;
+}
+
 function format_input(input: string) {
   const arr = [];
   const rows = input.split("\n");
@@ -37,7 +77,7 @@ function format_input(input: string) {
 }
 
 console.log(
-  count_squares(
+  count_rotated_squares(
     format_input(
       `
       .............................................#.........###....#...#...........#...##..........#...........#.#........#.....#.........#..#.#..
