@@ -38,9 +38,14 @@ export function format_input(input: string) {
   return arr;
 }
 
+export function format_input_oneline(input: string) {
+  const rows = input.split("");
+  return [rows.filter((e) => e !== " " && e !== "\n")];
+}
+
 console.log(
   fewest_instructions(
-    format_input(`
+    format_input_oneline(`
     ????
     ?r??b?r
     o?o
